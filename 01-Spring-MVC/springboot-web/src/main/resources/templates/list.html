@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en"  xmlns:th="http:///www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title th:text="${title}">Document</title>
+</head>
+<body>
+    <h1 th:text="${title}">Document</h1>
+    <b th:if="${users.isEmpty()}">No tienes usuarios</b>
+
+    <table th:if="${not (users.isEmpty())}">
+        <thead>
+            <tr>
+                <th>Nombre</th>
+                <th>Apellido</th>
+                <th>Email</th>
+            </tr>
+        </thead>
+
+       <tbody>
+            <tr th:each="user: ${users}">
+                <td th:text="${user.name}"></td>
+                <td th:text="${user.lastname}"></td>
+                <td th:text="${user.email}" th:if="${user.email != null}"></td>
+                <td th:if="${not (user.email!=null)}">N/A</td>
+            </tr>
+       </tbody>
+    </table>
+</body>
+</html>
