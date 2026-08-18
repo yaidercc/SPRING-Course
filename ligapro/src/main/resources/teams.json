@@ -1,0 +1,12 @@
+[
+  { "id": 11, "name": "Envigado FC", "city": "Envigado", "foundation": 1989, "stadiumCapacity": 12000 },
+  { "id": 12, "name": "Águilas Doradas", "city": "Rionegro", "foundation": 1996, "stadiumCapacity": 16000 },
+  { "id": 13, "name": "Deportivo Pasto", "city": "Pasto", "foundation": 1949, "stadiumCapacity": 18000 },
+  { "id": 14, "name": "Jaguares de Córdoba", "city": "Montería", "foundation": 2013, "stadiumCapacity": 12000 },
+  { "id": 15, "name": "La Equidad", "city": "Bogotá", "foundation": 2006, "stadiumCapacity": 12000 },
+  { "id": 16, "name": "Alianza Petrolera", "city": "Barrancabermeja", "foundation": 2010, "stadiumCapacity": 12000 },
+  { "id": 17, "name": "Boyacá Chicó FC", "city": "Tunja", "foundation": 2002, "stadiumCapacity": 22000 },
+  { "id": 18, "name": "Patriotas Boyacá", "city": "Tunja", "foundation": 2003, "stadiumCapacity": 22000 },
+  { "id": 19, "name": "Unión Magdalena", "city": "Santa Marta", "foundation": 1953, "stadiumCapacity": 17000 },
+  { "id": 20, "name": "Cúcuta Deportivo", "city": "Cúcuta", "foundation": 1924, "stadiumCapacity": 30000 }
+]

@@ -1,0 +1,22 @@
+[
+  {
+    "id": 1,
+    "name": "Memoria corsair 8GB",
+    "price": 475
+  },
+  {
+    "id": 2,
+    "name": "Cpu Intel Core i5",
+    "price": 19125
+  },
+  {
+    "id": 3,
+    "name": "Teclado Razer 80%",
+    "price": 405
+  },
+  {
+    "id": 4,
+    "name": "MotherBoard Gigabyte 850M",
+    "price": 1102
+  }
+]

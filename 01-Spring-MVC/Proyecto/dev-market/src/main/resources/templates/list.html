@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en" xmlns:th="http:///www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>Document</title>
+</head>
+<style>
+    @keyframes breathing {
+        0%{
+            background: white;
+        }
+        50%{
+            background: #ea7676;
+        }
+        100%{
+            background: red;
+        }
+    }
+    body {
+        font-family: Arial;
+    }
+
+    tr td, tr th{
+        border: 2px solid black;
+    }
+
+    tr th{
+       padding: 10px 30px;
+        background: #e56767;
+        color: #fff;
+    }
+
+    tbody tr td{
+        text-align: center;
+        padding: 10px;
+        background: #f1d4d4;
+    }
+    h2{
+        background: red;
+        color: white;
+        text-align: center;
+        animation: breathing 1s ease-in-out infinite;
+    }
+
+</style>
+<body>
+<h1>Listado de usuarios</h1>
+
+<h2 th:text="${message}"></h2>
+
+<table>
+    <thead>
+    <tr>
+        <th>Nombre</th>
+        <th>Apellido</th>
+        <th>Correo</th>
+    </tr>
+    </thead>
+    <tbody>
+        <tr th:each="user: ${users}">
+            <td th:text="${user.name}"></td>
+            <td th:text="${user.lastName}"></td>
+            <td th:text="${user.email}" th:if="${user.email != null}"></td>
+            <td th:if="${not (user.email != null)}">Sin email</td>
+        </tr>
+    </tbody>
+</table>
+
+<h3>Agregar usuario</h3>
+<form th:action="@{/usersViews/save}" method="post">
+    <input type="text" name="name" placeholder="Nombre" required>
+    <input type="text" name="lastName" placeholder="Apellido" required>
+    <button type="submit">Guardar</button>
+</form>
+</body>
+</html>

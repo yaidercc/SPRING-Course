@@ -2,25 +2,43 @@
 
 ## Contexto
 
-Este ya es tu proyecto `springboot-web`: tiene `User`, `UserController`, `UserRestController`, `UserDto` y una vista con Thymeleaf. Es la base sobre la que arranca el proyecto continuo del curso (DevMarket) desde la sección 3.
+Este es tu proyecto `springboot-web`, aparte de LigaPro. Aquí terminas de aplicar lo que enseña la sección: pasar datos a una vista con Thymeleaf, leer parámetros desde la URL, trabajar con archivos de configuración, y devolver/recibir JSON desde un controlador REST.
 
-## Objetivo
+Estas son las clases que ya tienes (no las creas de nuevo, ya existen en tu proyecto):
 
-Cerrar los temas de la sección (MVC básico, DTO, Thymeleaf, @Value/properties, redirect/forward) usando lo que ya tienes construido, sin necesidad de crear un proyecto nuevo.
+```
+User (ya existe)
+├── name: String
+├── lastname: String
+└── email: String (puede ser null)
 
-## Qué construir
+UserDto (ya existe, con un bug)
+├── title: String
+├── name: String
+└── lastname: String
+```
 
-- Vista de listado de usuarios con `th:each` y `th:if` (condición si la lista está vacía)
-- Endpoint con `@RequestParam` y otro con `@PathVariable` para buscar un usuario
-- Un `application-dev.properties` adicional inyectado con `@Value` (o `@ConfigurationProperties`)
-- Un método de controlador que responda con `redirect:` y otro con `forward:`
+## Pasos concretos
 
-## Reto opcional
+1. Crea la vista que te falta: que muestre un título y recorra la lista de usuarios mostrando `name`, `lastname` y `email` (si `email` es null, que diga "sin email").
+2. Arregla el bug de `UserDto`: cuando lo construyes a partir de un `User`, ahora mismo solo copia `title` — corrígelo para que también copie `name` y `lastname`.
+3. Agrupa tus rutas de usuarios bajo un mismo prefijo (por ejemplo `/usuarios`).
+4. Agrega una forma de buscar usuarios por `name` usando un parámetro en la URL, y otra variante que reciba `name` y `lastname` a la vez.
+5. Agrega una ruta que reciba `lastname` directamente como parte de la URL y te devuelva el usuario que coincida.
+6. En algún método del controlador, recibe el objeto de la petición HTTP y deja un log con la URL y el método que se usó.
+7. Crea un endpoint que reciba un `UserDto` en JSON (por POST) y te lo devuelva agregando un dato calculado: `nombreCompleto` (`name` + `lastname`).
+8. Crea un archivo de configuración aparte con un par de valores propios e inyéctalos con `@Value`; prueba también inyectar uno calculado con una expresión, y otro que sea un mapa de valores.
+9. En vez de inyectar un valor con `@Value`, prueba leerlo desde el objeto `Environment` de Spring.
+10. Agrega un método que, después de "guardar" algo, te redirija a otra página, y otro que reenvíe la petición internamente hacia una vista distinta.
+11. Revisa tus enlaces en la vista: que usen la sintaxis de Thymeleaf para construir la URL.
+12. Corre el proyecto desde la terminal y genera el jar final.
 
-Agrega un endpoint REST que reciba un `UserDto` por POST (JSON) y lo devuelva con un campo calculado (ej. `nombreCompleto`).
+## Reto adicional
+
+Agrégale un campo `id` (Long) a `User`, y úsalo para buscar en vez de `lastname`.
 
 ## Criterios de aceptación
 
-- [ ] La app corre en `localhost:8080` (o el puerto que definas por properties) sin errores
-- [ ] El listado se ve correctamente con datos de prueba en memoria
-- [ ] El endpoint POST responde 200 con el JSON esperado
+- [ ] La vista de listado existe y muestra bien a los tres usuarios de ejemplo (con sus campos `name`, `lastname`, `email`)
+- [ ] `UserDto` ya no pierde `name` ni `lastname` al construirse
+- [ ] El endpoint que recibe datos por POST responde bien y devuelve `nombreCompleto`
